@@ -1,0 +1,9 @@
+.hero {
+  background: linear-gradient(120deg, #0d6efd, #6610f2);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 3.5rem 2rem;
+}
+.card { transition: transform .15s ease-in-out, box-shadow .15s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.1); }
+.badge-cat { font-size: .75rem; }
