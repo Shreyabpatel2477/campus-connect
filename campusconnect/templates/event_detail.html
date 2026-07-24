@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} — CampusConnect{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('main.events') }}">Events</a></li>
+    <li class="breadcrumb-item active">{{ event.title }}</li>
+  </ol>
+</nav>
+
+<div class="card">
+  <div class="card-body">
+    <span class="badge text-bg-secondary badge-cat mb-2">{{ event.club.name }}</span>
+    <h2>{{ event.title }}</h2>
+    <p>{{ event.description }}</p>
+    <ul class="list-unstyled text-muted">
+      <li>🗓 {{ event.starts_at.strftime("%A, %B %d, %Y at %H:%M") }}</li>
+      <li>📍 {{ event.location }}</li>
+      <li>👥 {{ event.attendees|length }} / {{ event.capacity }} attending
+        {% if event.is_full %}<span class="badge text-bg-danger">Full</span>{% endif %}</li>
+    </ul>
+
+    {% if g.user %}
+    <form method="post" action="{{ url_for('main.rsvp', event_id=event.id) }}">
+      {% if event in g.user.events %}
+      <button class="btn btn-danger">Cancel RSVP</button>
+      {% elif event.is_full %}
+      <button class="btn btn-secondary" disabled>Event full</button>
+      {% else %}
+      <button class="btn btn-success">RSVP — I'm attending</button>
+      {% endif %}
+    </form>
+    {% else %}
+    <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Log in to RSVP</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

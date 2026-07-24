@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ club.name }} — CampusConnect{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('main.clubs') }}">Clubs</a></li>
+    <li class="breadcrumb-item active">{{ club.name }}</li>
+  </ol>
+</nav>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <div>
+        <span class="badge text-bg-info badge-cat mb-2">{{ club.category }}</span>
+        <h2>{{ club.name }}</h2>
+        <p>{{ club.description }}</p>
+        <p class="text-muted small mb-0">👥 {{ club.members|length }} member(s)</p>
+      </div>
+      {% if g.user %}
+      <form method="post" action="{{ url_for('main.join_club', club_id=club.id) }}">
+        {% if club in g.user.clubs %}
+        <button class="btn btn-danger">Leave club</button>
+        {% else %}
+        <button class="btn btn-success">Join club</button>
+        {% endif %}
+      </form>
+      {% else %}
+      <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Log in to join</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<h4 class="mb-3">Upcoming events</h4>
+<div class="list-group">
+  {% for e in upcoming %}
+  <a class="list-group-item list-group-item-action"
+     href="{{ url_for('main.event_detail', event_id=e.id) }}">
+    <div class="d-flex justify-content-between">
+      <strong>{{ e.title }}</strong>
+      <span class="text-muted small">{{ e.starts_at.strftime("%b %d, %Y %H:%M") }}</span>
+    </div>
+    <span class="small text-muted">📍 {{ e.location }} · {{ e.attendees|length }}/{{ e.capacity }} attending</span>
+  </a>
+  {% else %}
+  <p class="text-muted">This club has no upcoming events.</p>
+  {% endfor %}
+</div>
+{% endblock %}

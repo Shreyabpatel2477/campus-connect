@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Clubs — CampusConnect{% endblock %}
+{% block content %}
+<h2 class="mb-3">Clubs</h2>
+<form class="row g-2 mb-4" method="get">
+  <div class="col-md-5">
+    <input class="form-control" name="q" placeholder="Search clubs…" value="{{ q }}">
+  </div>
+  <div class="col-md-4">
+    <select class="form-select" name="category">
+      <option value="">All categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}" {% if cat == selected %}selected{% endif %}>{{ cat }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <button class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for c in clubs %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="badge text-bg-info badge-cat mb-2">{{ c.category }}</span>
+        <h5 class="card-title">{{ c.name }}</h5>
+        <p class="card-text small">{{ c.description[:120] }}{% if c.description|length > 120 %}…{% endif %}</p>
+        <p class="small text-muted mb-0">👥 {{ c.members|length }} member(s) · 🗓 {{ c.events|length }} event(s)</p>
+        <a href="{{ url_for('main.club_detail', club_id=c.id) }}" class="stretched-link"></a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No clubs match your search.</p>
+  {% endfor %}
+</div>
+{% endblock %}

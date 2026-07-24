@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard — CampusConnect{% endblock %}
+{% block content %}
+<h2 class="mb-4">My Dashboard</h2>
+<div class="row g-4">
+  <div class="col-md-6">
+    <h5>My clubs</h5>
+    <div class="list-group">
+      {% for c in my_clubs %}
+      <a class="list-group-item list-group-item-action"
+         href="{{ url_for('main.club_detail', club_id=c.id) }}">
+        <strong>{{ c.name }}</strong>
+        <span class="badge text-bg-info badge-cat ms-2">{{ c.category }}</span>
+      </a>
+      {% else %}
+      <p class="text-muted">You haven't joined any clubs yet.
+        <a href="{{ url_for('main.clubs') }}">Find a club</a></p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <h5>Events I'm attending</h5>
+    <div class="list-group">
+      {% for e in my_events %}
+      <a class="list-group-item list-group-item-action"
+         href="{{ url_for('main.event_detail', event_id=e.id) }}">
+        <div class="d-flex justify-content-between">
+          <strong>{{ e.title }}</strong>
+          <span class="text-muted small">{{ e.starts_at.strftime("%b %d, %H:%M") }}</span>
+        </div>
+        <span class="small text-muted">{{ e.club.name }} · 📍 {{ e.location }}</span>
+      </a>
+      {% else %}
+      <p class="text-muted">No RSVPs yet.
+        <a href="{{ url_for('main.events') }}">Browse events</a></p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

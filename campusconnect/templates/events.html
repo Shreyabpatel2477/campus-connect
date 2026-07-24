@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Events — CampusConnect{% endblock %}
+{% block content %}
+<h2 class="mb-3">Upcoming events</h2>
+<div class="list-group">
+  {% for e in events %}
+  <a class="list-group-item list-group-item-action"
+     href="{{ url_for('main.event_detail', event_id=e.id) }}">
+    <div class="d-flex justify-content-between">
+      <strong>{{ e.title }}</strong>
+      <span class="text-muted small">{{ e.starts_at.strftime("%b %d, %Y %H:%M") }}</span>
+    </div>
+    <span class="small text-muted">
+      {{ e.club.name }} · 📍 {{ e.location }} · {{ e.attendees|length }}/{{ e.capacity }} attending
+      {% if e.is_full %}<span class="badge text-bg-danger ms-1">Full</span>{% endif %}
+    </span>
+  </a>
+  {% else %}
+  <p class="text-muted">No upcoming events.</p>
+  {% endfor %}
+</div>
+{% endblock %}
