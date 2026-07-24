@@ -1,0 +1,10 @@
+# course handouts / personal files stay out of the repo
+*.pdf
+
+__pycache__/
+*.pyc
+instance/
+*.db
+.pytest_cache/
+venv/
+.env
