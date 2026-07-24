@@ -1,0 +1,40 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\shreya\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\shreya\Desktop\assignment\campusconnect
+plugins: anyio-4.13.0
+collecting ... collected 30 items
+
+tests/test_admin.py::test_admin_panel_blocked_for_students PASSED        [  3%]
+tests/test_admin.py::test_admin_panel_blocked_for_anonymous PASSED       [  6%]
+tests/test_admin.py::test_admin_can_open_panel PASSED                    [ 10%]
+tests/test_admin.py::test_admin_create_club PASSED                       [ 13%]
+tests/test_admin.py::test_admin_create_club_requires_name PASSED         [ 16%]
+tests/test_admin.py::test_admin_rejects_duplicate_club_name PASSED       [ 20%]
+tests/test_admin.py::test_admin_edit_club PASSED                         [ 23%]
+tests/test_admin.py::test_admin_delete_club_cascades_events PASSED       [ 26%]
+tests/test_admin.py::test_admin_create_event_validates_date PASSED       [ 30%]
+tests/test_admin.py::test_admin_create_event PASSED                      [ 33%]
+tests/test_auth.py::test_register_success PASSED                         [ 36%]
+tests/test_auth.py::test_register_rejects_invalid_email PASSED           [ 40%]
+tests/test_auth.py::test_register_rejects_short_password PASSED          [ 43%]
+tests/test_auth.py::test_register_rejects_mismatched_passwords PASSED    [ 46%]
+tests/test_auth.py::test_register_rejects_duplicate_email PASSED         [ 50%]
+tests/test_auth.py::test_login_success_redirects_to_dashboard PASSED     [ 53%]
+tests/test_auth.py::test_login_wrong_password_shows_safe_error PASSED    [ 56%]
+tests/test_auth.py::test_account_locks_after_three_failed_attempts PASSED [ 60%]
+tests/test_auth.py::test_password_stored_hashed PASSED                   [ 63%]
+tests/test_auth.py::test_logout PASSED                                   [ 66%]
+tests/test_clubs_events.py::test_home_page_loads PASSED                  [ 70%]
+tests/test_clubs_events.py::test_clubs_page_lists_clubs PASSED           [ 73%]
+tests/test_clubs_events.py::test_club_search_filters_results PASSED      [ 76%]
+tests/test_clubs_events.py::test_club_detail_shows_events PASSED         [ 80%]
+tests/test_clubs_events.py::test_join_club_requires_login PASSED         [ 83%]
+tests/test_clubs_events.py::test_join_and_leave_club PASSED              [ 86%]
+tests/test_clubs_events.py::test_events_page_lists_upcoming PASSED       [ 90%]
+tests/test_clubs_events.py::test_rsvp_and_cancel PASSED                  [ 93%]
+tests/test_clubs_events.py::test_rsvp_rejected_when_event_full PASSED    [ 96%]
+tests/test_clubs_events.py::test_unknown_club_returns_404 PASSED         [100%]
+
+============================= 30 passed in 8.27s ==============================
+
