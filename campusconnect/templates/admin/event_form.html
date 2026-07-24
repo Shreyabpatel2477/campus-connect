@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if event else 'New' }} event — CampusConnect{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3 class="mb-3">{{ 'Edit event' if event else 'Create a new event' }}</h3>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Event title</label>
+        <input class="form-control" name="title" value="{{ (event.title if event else request.form.title) or '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Club</label>
+        <select class="form-select" name="club_id" required>
+          {% for c in clubs %}
+          <option value="{{ c.id }}" {% if event and event.club_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="row">
+        <div class="col-md-7 mb-3">
+          <label class="form-label">Date & time</label>
+          <input class="form-control" type="datetime-local" name="starts_at"
+                 value="{{ event.starts_at.strftime('%Y-%m-%dT%H:%M') if event else '' }}" required>
+        </div>
+        <div class="col-md-5 mb-3">
+          <label class="form-label">Capacity</label>
+          <input class="form-control" type="number" name="capacity" min="1"
+                 value="{{ event.capacity if event else 50 }}" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input class="form-control" name="location" value="{{ (event.location if event else request.form.location) or '' }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="4">{{ (event.description if event else request.form.description) or '' }}</textarea>
+      </div>
+      <button class="btn btn-primary">{{ 'Save changes' if event else 'Create event' }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.panel') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

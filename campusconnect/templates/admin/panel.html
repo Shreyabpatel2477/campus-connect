@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Admin — CampusConnect{% endblock %}
+{% block content %}
+<h2 class="mb-4">Admin Panel</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card text-center"><div class="card-body">
+    <h3>{{ stats.users }}</h3><span class="text-muted">Users</span></div></div></div>
+  <div class="col-md-4"><div class="card text-center"><div class="card-body">
+    <h3>{{ stats.clubs }}</h3><span class="text-muted">Clubs</span></div></div></div>
+  <div class="col-md-4"><div class="card text-center"><div class="card-body">
+    <h3>{{ stats.events }}</h3><span class="text-muted">Events</span></div></div></div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h4 class="mb-0">Clubs</h4>
+  <a class="btn btn-sm btn-primary" href="{{ url_for('admin.new_club') }}">+ New club</a>
+</div>
+<table class="table table-hover align-middle mb-5">
+  <thead><tr><th>Name</th><th>Category</th><th>Members</th><th>Events</th><th class="text-end">Actions</th></tr></thead>
+  <tbody>
+    {% for c in clubs %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td><span class="badge text-bg-info badge-cat">{{ c.category }}</span></td>
+      <td>{{ c.members|length }}</td>
+      <td>{{ c.events|length }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.edit_club', club_id=c.id) }}">Edit</a>
+        <form class="d-inline" method="post" action="{{ url_for('admin.delete_club', club_id=c.id) }}"
+              onsubmit="return confirm('Delete this club and all its events?');">
+          <button class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h4 class="mb-0">Events</h4>
+  <a class="btn btn-sm btn-primary" href="{{ url_for('admin.new_event') }}">+ New event</a>
+</div>
+<table class="table table-hover align-middle">
+  <thead><tr><th>Title</th><th>Club</th><th>When</th><th>RSVPs</th><th class="text-end">Actions</th></tr></thead>
+  <tbody>
+    {% for e in events %}
+    <tr>
+      <td>{{ e.title }}</td>
+      <td>{{ e.club.name }}</td>
+      <td>{{ e.starts_at.strftime("%b %d, %Y %H:%M") }}</td>
+      <td>{{ e.attendees|length }}/{{ e.capacity }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.edit_event', event_id=e.id) }}">Edit</a>
+        <form class="d-inline" method="post" action="{{ url_for('admin.delete_event', event_id=e.id) }}"
+              onsubmit="return confirm('Delete this event?');">
+          <button class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
