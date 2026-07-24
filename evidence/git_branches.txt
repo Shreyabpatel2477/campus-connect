@@ -1,0 +1,6 @@
+﻿  feature/admin-panel
+  feature/app-skeleton
+  feature/authentication
+  feature/clubs-events
+  feature/tests
+* master
