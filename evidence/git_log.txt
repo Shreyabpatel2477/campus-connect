@@ -1,0 +1,23 @@
+﻿*   1909dbd 2026-07-23 Shreya Patel : Merge feature/tests: automated test suite (30 passing tests)
+|\  
+| * 2b7465d 2026-07-23 Shreya Patel : Add pytest suite covering auth, clubs, events and admin (30 tests)
+|/  
+*   e9e51b1 2026-07-23 Shreya Patel : Merge feature/admin-panel: admin CRUD for clubs and events
+|\  
+| * 36f190b 2026-07-23 Shreya Patel : Add admin panel with club and event CRUD
+|/  
+*   d838203 2026-07-23 Shreya Patel : Merge feature/clubs-events: clubs, events, RSVP, dashboard
+|\  
+| * 119af1c 2026-07-23 Shreya Patel : Seed demo data: admin account, five clubs and five events
+| * 4220af1 2026-07-23 Shreya Patel : Add club browsing, membership, events, RSVP and dashboard
+|/  
+*   65cafb6 2026-07-23 Shreya Patel : Merge feature/authentication: register, login, lockout
+|\  
+| * 69f8dfe 2026-07-23 Shreya Patel : Implement user registration and login with account lockout
+|/  
+*   57f9474 2026-07-23 Shreya Patel : Merge feature/app-skeleton: app factory, models, base layout
+|\  
+| * da3816c 2026-07-23 Shreya Patel : Add README with setup and running instructions
+| * 465ea0d 2026-07-23 Shreya Patel : Add Flask application skeleton and data models
+|/  
+* 254c21e 2026-07-23 Shreya Patel : Initial commit: project gitignore
