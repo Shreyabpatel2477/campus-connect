@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if club else 'New' }} club — CampusConnect{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3 class="mb-3">{{ 'Edit club' if club else 'Create a new club' }}</h3>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Club name</label>
+        <input class="form-control" name="name" value="{{ (club.name if club else request.form.name) or '' }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select class="form-select" name="category">
+          {% for cat in ['Technology', 'Sports', 'Arts', 'Academic', 'General'] %}
+          <option value="{{ cat }}" {% if club and club.category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="4">{{ (club.description if club else request.form.description) or '' }}</textarea>
+      </div>
+      <button class="btn btn-primary">{{ 'Save changes' if club else 'Create club' }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.panel') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
