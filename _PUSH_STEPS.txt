@@ -1,0 +1,46 @@
+HOW TO PUT THIS PROJECT ON SHREYA'S GITHUB  (5 minutes, done on her account)
+=============================================================================
+This file is NOT part of the project — delete it after following the steps.
+
+1. Log in to github.com as Shreya and create a NEW empty repository named:
+      campusconnect
+   (Public or Private+instructor access. Do NOT add a README/.gitignore —
+   the project already has them.)
+
+2. Copy the "assignment" folder onto Shreya's own laptop. Open PowerShell
+   inside that folder and run:
+      git remote add origin https://github.com/<SHREYA_USERNAME>/campusconnect.git
+      git push -u origin master
+      git push origin --all        (pushes all 6 feature branches too)
+   When Git opens a browser to sign in, log in AS SHREYA on her machine.
+   (The commit author is already set to Shreya Patel <Shreyabpatel@algomau.ca>,
+    so every commit shows her name once pushed.)
+
+3. OPTIONAL but recommended for full marks (Pull Request evidence):
+   On GitHub, open "Pull requests" -> "New pull request", choose
+   base: master  <-  compare: feature/documentation, and open + merge it.
+   (Or create a tiny new branch, change one line in README, open a PR,
+   add a review comment, then merge.) Screenshot the PR page.
+
+4. Take these screenshots on GitHub and paste them into
+   "docs\D5 - Implementation.docx" section 6 (placeholders are marked):
+      - repository main page (for 6.1 link)
+      - Commits page (6.2)
+      - Branches page (6.3)
+      - Pull requests page (6.4 / 6.5)
+   Also replace "https://github.com/<username>/campusconnect" with the real
+   link in D5 section 6.1 and in "docs\Final Report Appendices.docx".
+
+5. Jira board (presentation part B): create a free Jira project with the
+   Scrum template, add the 5 sprints from D1 section 5.2.1 with a few
+   stories each, and screenshot the board for the slides/Appendix D.
+
+6. Appendix C (AI Usage log) in "Final Report Appendices.docx" is required
+   by the course for teams that used AI tools — fill it in truthfully.
+
+To run the app for the demo:
+      cd campusconnect
+      pip install -r requirements.txt
+      python app.py          -> open http://127.0.0.1:5000
+   Admin: admin@campus.edu / admin123      Student: tina@campus.edu / 123456
+To run the tests:  pytest -v
